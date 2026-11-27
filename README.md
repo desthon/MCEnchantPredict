@@ -84,9 +84,13 @@ node --test test/ui.smoke.mjs
 
 它会跑一遍真实 DOM：自动开局、点书架反查、换物品后下拉刷新、带提示附魔重算、检查结果区没有 NaN/undefined。
 
-## 部署到 GitHub Pages
+## 部署
 
-仓库根目录就是站点根目录，直接在 Settings → Pages 里选 *Deploy from a branch* → `main` → `/ (root)` 即可，没有构建产物。
+线上：**<http://mcenchantpredict.desthon.xyz/>**（自定义域名，Cloudflare 里 `mcenchantpredict` CNAME → `desthon.github.io`，仅 DNS 不代理）
+
+仓库根目录就是站点根目录，没有构建产物。换仓库部署时：Settings → Pages 选 *Deploy from a branch* → `main` → `/ (root)`，再在 Custom domain 里填域名；GitHub 会在仓库根写一个 `CNAME` 文件（别手改，它随设置走），证书签发后勾上 *Enforce HTTPS*。
+
+用自定义域名时记得 CNAME 记录必须是 **DNS only**（灰云），开 CDN 代理会让 GitHub 的域名校验和证书签发失败。
 
 ## 已知限制
 
