@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MC 附魔预测器 · 附魔台结果概率</title>
+    <meta name="description" content="输入物品、经验、附魔档次和已知的一条附魔，按 Minecraft Java 版真实算法预测附魔台可能给出的全部结果与概率。" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🔮</text></svg>" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <h1>附魔预测器</h1>
+        <p class="sub">选物品 · 填经验 · 填档次 · 填一条已知附魔 → 算出附魔台可能给出的全部结果</p>
+        <p class="version" id="version-line"></p>
+      </div>
+    </header>
+
+    <main class="wrap layout">
+      <form class="card panel" id="form" autocomplete="off">
+        <div class="field">
+          <label for="item">要附魔的物品</label>
+          <select id="item"></select>
+          <p class="hint" id="item-hint"></p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="xp">当前经验等级</label>
+            <input id="xp" type="number" inputmode="numeric" min="0" max="9999" step="1" value="30" />
+          </div>
+          <div class="field">
+            <label for="cost">附魔档次（界面显示的等级）</label>
+            <input id="cost" type="number" inputmode="numeric" min="1" max="80" step="1" value="30" />
+          </div>
+        </div>
+
+        <details class="shelves">
+          <summary>不知道档次？按书架数反查</summary>
+          <div class="field">
+            <label for="shelves">书架数量：<output id="shelves-out">15</output> 个</label>
+            <input id="shelves" type="range" min="0" max="15" step="1" value="15" />
+          </div>
+          <div class="slot-buttons" id="slot-buttons"></div>
+          <p class="hint">点一下把对应槽位的等级填进「附魔档次」。15 个书架时下界槽永远是 30 级。</p>
+        </details>
+
+        <div class="field">
+          <label for="clue">已知的那一条附魔（可选）</label>
+          <div class="field-row tight">
+            <select id="clue"></select>
+            <select id="clue-level"></select>
+          </div>
+          <p class="hint">附魔台的工具提示只会露出其中一条。填上它，预测会按「已知它出现」重新加权。</p>
+        </div>
+
+        <div class="field">
+          <label for="samples">取样次数</label>
+          <select id="samples">
+            <option value="200000" selected>20 万（约 0.2 秒）</option>
+            <option value="600000">60 万（约 0.6 秒）</option>
+            <option value="2000000">200 万（约 2 秒）</option>
+          </select>
+        </div>
+
+        <button type="submit" id="run">开始预测</button>
+        <p class="hint status" id="status" role="status"></p>
+      </form>
+
+      <section class="results" id="results">
+        <div class="card placeholder" id="placeholder">
+          <h2>结果会显示在这里</h2>
+          <p>预测完全在浏览器本地算，不上传任何数据。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          数据来自官方数据包（<a href="https://github.com/misode/mcmeta" target="_blank" rel="noreferrer">misode/mcmeta</a>），
+          算法依据 Minecraft Wiki「Enchanting mechanics」。概率为蒙特卡洛估计，用于参考。
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/app.js"></script>
+  </body>
+</html>

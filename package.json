@@ -1,0 +1,15 @@
+{
+  "name": "mc-enchant-predict",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minecraft Java 附魔台结果概率预测器（纯静态页）",
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8765",
+    "test": "node --test test/core.test.mjs test/worker.test.mjs",
+    "build:data": "node tools/build-data.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
